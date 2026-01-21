@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Kanban System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>
+            <!-- Simple SVG Logo -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/>
+                <path d="M19 3h-4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+            </svg>
+            KanbanBoard
+        </h1>
+        <div class="status-badge" id="status-display">Static View</div>
+    </header>
+
+    <!-- Main Board Area -->
+    <main class="board-container">
+        <div class="board" id="board">
+            
+            <!-- Static Column 1 -->
+            <div class="column">
+                <div class="column-header">
+                    <span>To Do</span>
+                    <span class="column-count">2</span>
+                </div>
+                <div class="card-list">
+                    <div class="card">
+                        <div class="card-title">Project Planning</div>
+                        <div class="card-desc">Define scope and timeline.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Gather Assets</div>
+                        <div class="card-desc">Logos, fonts, and images.</div>
+                    </div>
+                </div>
+                <button class="btn-add-card">
+                    + Add a card
+                </button>
+            </div>
+
+            <!-- Static Column 2 -->
+            <div class="column">
+                <div class="column-header">
+                    <span>In Progress</span>
+                    <span class="column-count">1</span>
+                </div>
+                <div class="card-list">
+                    <div class="card">
+                        <div class="card-title">Develop Frontend</div>
+                        <div class="card-desc">Build the main user interface.</div>
+                    </div>
+                </div>
+                <button class="btn-add-card">
+                    + Add a card
+                </button>
+            </div>
+
+            <!-- Static Column 3 -->
+            <div class="column">
+                <div class="column-header">
+                    <span>Done</span>
+                    <span class="column-count">0</span>
+                </div>
+                <div class="card-list">
+                    <!-- Empty list -->
+                </div>
+                <button class="btn-add-card">
+                    + Add a card
+                </button>
+            </div>
+            
+            <!-- Static "Add List" Button -->
+            <button class="btn-add-column">
+                + Add Another List
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal: Add/Edit Card (Hidden by default CSS) -->
+    <div id="card-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="card-modal-title">Edit Card</h2>
+                <button class="btn-secondary" style="padding: 4px 8px;">✕</button>
+            </div>
+            
+            <input type="hidden" id="card-id">
+            <input type="hidden" id="column-id">
+
+            <div class="form-group">
+                <label>Task Title</label>
+                <input type="text" id="card-title" placeholder="What needs to be done?">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="card-desc" placeholder="Add more details..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <div class="modal-actions-left">
+                    <button class="btn btn-danger" id="btn-delete-card">Delete</button>
+                </div>
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-primary">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Column (Hidden by default CSS) -->
+    <div id="column-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">New List</h2>
+                <button class="btn-secondary" style="padding: 4px 8px;">✕</button>
+            </div>
+            
+            <div class="form-group">
+                <label>List Title</label>
+                <input type="text" id="column-title-input" placeholder="e.g., QA Testing">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-primary">Create List</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
